@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heygo, Jean-Marc Guillaume</title>
+<meta name="description" content="Heygo, une plateforme de réservation de transport. J'ai fait le site WordPress, l'API Express et MySQL et le front React.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="name" href="../index.html">Jean-Marc Guillaume</a>
+<nav><a href="../index.html#projets">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<h1>Heygo</h1>
+<p class="intro">Heygo est une plateforme de réservation de transport. Avec FBR Labs, j'ai fait le site vitrine sous WordPress, l'API REST en Express et MySQL, et le front React qui s'en sert. L'application web de l'opérateur n'est pas de moi.</p>
+
+<dl class="facts">
+<dt>Cadre</dt><dd>FBR Labs, pour un client</dd>
+<dt>Type</dt><dd>Collaboratif</dd>
+<dt>Ma part</dt><dd>Le site WordPress, l'API et le front React</dd>
+<dt>Pas de moi</dt><dd>L'application de l'opérateur. Sur le front, un coéquipier a branché la connexion et l'inscription, 2 commits sur 8.</dd>
+<dt>Technos</dt><dd>WordPress et Elementor. Node.js, Express 4, Sequelize 6 et MySQL. React, MUI et react-router.</dd>
+<dt>Liens</dt><dd><a href="https://heygo.fr/">heygo.fr</a>, <a href="https://github.com/DevMaco/UperMedClean">le front React sur GitHub</a></dd>
+</dl>
+
+<figure>
+<div class="shots">
+<a class="desk" href="../assets/shots/heygo-desktop.jpg"><img src="../assets/shots/heygo-desktop.jpg" width="1600" height="1000" alt="L'accueil de heygo.fr sur ordinateur"></a>
+<a class="phone" href="../assets/shots/heygo-mobile.jpg"><img src="../assets/shots/heygo-mobile.jpg" width="780" height="1328" alt="L'accueil de heygo.fr sur téléphone"></a>
+</div>
+<figcaption>Le site en ligne, sur ordinateur et sur téléphone, capturé le 28/11/2026. J'ai masqué le bandeau des cookies.</figcaption>
+</figure>
+
+<h2>Ce que fait la plateforme</h2>
+<p>La plateforme permet de réserver un aller simple ou un aller-retour et de payer en ligne. Le code prévoit cinq profils. Il y a la supervision, les chauffeurs, les médecins, les utilisateurs inscrits et les personnes qui réservent sans compte.</p>
+
+<div class="schema">
+<svg viewBox="0 0 720 400" role="img" aria-label="Architecture de Heygo. Le site WordPress, le front React et l'application de l'opérateur, puis l'API Express sur Render, la base MySQL, Stripe, le serveur d'e-mails et les fichiers">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs>
+<rect class="bx me" x="10" y="10" width="200" height="70" rx="8"/><text class="t" x="24" y="38">Site vitrine</text><text class="s" x="24" y="60">WordPress et Elementor</text>
+<rect class="bx me" x="260" y="10" width="200" height="70" rx="8"/><text class="t" x="274" y="38">Front React</text><text class="s" x="274" y="60">React, MUI, react-router</text>
+<rect class="bx ext" x="510" y="10" width="200" height="70" rx="8"/><text class="t" x="524" y="38">App opérateur</text><text class="s" x="524" y="60">pas faite par moi</text>
+<path class="ar dash" d="M210 45 H256"/><text class="m" x="215" y="37">liens</text>
+<rect class="bx me" x="160" y="140" width="300" height="124" rx="8"/><text class="t" x="176" y="168">API REST</text><text class="s" x="176" y="190">Node.js, Express 4, sur Render</text><text class="m" x="176" y="214">JWT, bcrypt, 5 rôles</text><text class="m" x="176" y="233">réservations, bons, dispo</text><text class="m" x="176" y="252">tests Jest et supertest</text>
+<path class="ar" d="M360 80 V136"/><text class="m" x="368" y="114">HTTPS /api</text>
+<path class="ar dash" d="M610 80 C610 118 470 104 452 136"/>
+<rect class="bx me" x="520" y="162" width="190" height="80" rx="8"/><text class="t" x="536" y="192">MySQL</text><text class="s" x="536" y="214">Sequelize 6, migrations</text>
+<path class="ar" d="M460 202 H516"/>
+<rect class="bx ext" x="10" y="320" width="220" height="70" rx="8"/><text class="t" x="26" y="348">Stripe</text><text class="s" x="26" y="370">abonnements et paiement</text>
+<rect class="bx ext" x="250" y="320" width="220" height="70" rx="8"/><text class="t" x="266" y="348">Serveur d'e-mails</text><text class="s" x="266" y="370">envoi avec nodemailer</text>
+<rect class="bx ext" x="490" y="320" width="220" height="70" rx="8"/><text class="t" x="506" y="348">Fichiers</text><text class="s" x="506" y="370">reçus avec multer</text>
+<path class="ar" d="M200 264 C200 296 120 288 120 316"/>
+<path class="ar" d="M360 264 V316"/>
+<path class="ar" d="M420 264 C420 296 600 288 600 316"/>
+</svg>
+</div>
+<p class="muted small">En bleu, les parties que j'ai faites. En pointillés, l'application de l'opérateur et les services externes.</p>
+
+<h2>L'API</h2>
+<p>L'API tourne sous Node.js avec Express 4, et Sequelize 6 pour MySQL. La connexion passe par un jeton JWT et les mots de passe sont hachés avec bcrypt. Les cinq profils sont des rôles gérés dans le code.</p>
+<p>Une réservation est créée en attente, sans chauffeur. Pour un aller-retour, l'API crée aussi le trajet du retour. L'opérateur affecte ensuite un chauffeur à la main, et la réservation passe à confirmée. Elle peut aussi être annulée.</p>
+
+<div class="schema">
+<svg viewBox="0 0 720 170" role="img" aria-label="Une réservation est créée en attente, puis confirmée quand l'opérateur affecte un chauffeur, ou annulée">
+<rect class="bx" x="10" y="52" width="210" height="70" rx="8"/><text class="t" x="26" y="82">Nouvelle réservation</text><text class="s" x="26" y="104">aller simple ou aller-retour</text>
+<rect class="bx me" x="270" y="52" width="190" height="70" rx="8"/><text class="t" x="286" y="82">En attente</text><text class="s" x="286" y="104">aucun chauffeur</text>
+<rect class="bx me" x="510" y="8" width="200" height="82" rx="8"/><text class="t" x="526" y="36">Confirmée</text><text class="s" x="526" y="58">chauffeur affecté à la main</text><text class="s" x="526" y="76">par l'opérateur</text>
+<rect class="bx" x="510" y="106" width="200" height="56" rx="8"/><text class="t" x="526" y="139">Annulée</text>
+<path class="ar" d="M220 87 H266"/>
+<path class="ar" d="M460 76 C486 76 484 49 506 49"/>
+<path class="ar" d="M460 98 C486 98 484 134 506 134"/>
+</svg>
+</div>
+<p class="muted small">Le cycle d'une réservation, d'après le code de l'API.</p>
+
+<p>Stripe gère les produits, les abonnements et le paiement en euros. Les e-mails partent avec nodemailer et les fichiers envoyés sont reçus avec multer.</p>
+
+<h2>Comment c'est construit</h2>
+<ul>
+<li>Le schéma de la base est géré par les migrations Sequelize.</li>
+<li>L'API a deux fichiers de tests Jest avec supertest, un pour la connexion et un pour les réservations.</li>
+<li>Le front React avec MUI est un dépôt à part. Il appelle l'API en ligne.</li>
+<li>L'API est hébergée sur Render.</li>
+</ul>
+<p>Le code de l'API n'est pas public. Son dépôt contient de la configuration et des données qui ne doivent pas sortir. Les schémas de cette page sont tirés de ce code. Le front React est public.</p>
+
+<p><a href="../index.html#projets">Tous les projets</a></p>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>Je ne publie aucun identifiant, mot de passe, donnée client ou donnée médicale.</p>
+</div>
+</footer>
+
+</body>
+</html>

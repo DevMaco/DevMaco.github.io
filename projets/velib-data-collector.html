@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>velib-data-collector, Jean-Marc Guillaume</title>
+<meta name="description" content="Une collecte automatique de l'API open data Vélib' en Python et SQLite, avec l'historique des stations et des contrôles qualité.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="name" href="../index.html">Jean-Marc Guillaume</a>
+<nav><a href="../index.html#projets">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<h1>velib-data-collector</h1>
+<p class="intro">Ce projet collecte l'état des stations Vélib' depuis l'API open data GBFS. Il garde l'historique des stations, n'enregistre que les nouveaux relevés, signale les incohérences de la source et tourne tout seul sur GitHub Actions.</p>
+
+<dl class="facts">
+<dt>Cadre</dt><dd>Projet perso, 2026</dd>
+<dt>Type</dt><dd>Solo</dd>
+<dt>Technos</dt><dd>Python 3.12, SQLite, SQL, Docker, GitHub Actions</dd>
+<dt>Source</dt><dd>L'API GBFS de Vélib' Métropole, en open data</dd>
+<dt>Licence</dt><dd>MIT</dd>
+<dt>Code</dt><dd><a href="https://github.com/DevMaco/velib-data-collector">github.com/DevMaco/velib-data-collector</a></dd>
+</dl>
+
+<h2>Ce que fait une collecte</h2>
+<ol>
+<li>Elle appelle l'API. Sur une erreur réseau ou une réponse 5xx, elle réessaie trois fois, après 2, 4 puis 8 secondes. Une réponse 4xx l'arrête tout de suite.</li>
+<li>Elle vérifie la forme de la réponse avant d'écrire quoi que ce soit. Si la liste des stations est absente ou vide, ou s'il manque des champs, elle lève une <code>SchemaError</code>.</li>
+<li>Elle historise les stations en SCD de type 2. Quand une station change de nom, de position ou de capacité, l'ancienne ligne est fermée avec <code>valid_to</code> et la nouvelle devient la ligne courante avec <code>is_current</code>.</li>
+<li>Elle n'ajoute que les nouveaux relevés. La clé est la station et la date du relevé, <code>last_reported</code>.</li>
+<li>Elle range les incohérences dans la table <code>anomalies</code>. Il y a trois règles. Une station déclare plus de vélos et de bornes libres que de places. Un relevé arrive pour une station absente du référentiel. Une station en service n'a envoyé aucun relevé depuis plus de 24 h.</li>
+<li>Chaque collecte se fait dans une seule transaction et laisse une ligne dans la table <code>collect_runs</code>.</li>
+</ol>
+
+<h2>Une requête d'analyse</h2>
+<p>Le fichier <code>sql/analytics.sql</code> contient cinq requêtes. Celle-ci mesure la rotation des stations. Elle additionne les variations du nombre de vélos entre deux relevés successifs.</p>
+<pre><code>-- name: busiest
+-- Rotation : somme des variations du nombre de vélos entre deux relevés successifs
+WITH deltas AS (
+    SELECT station_id,
+           ABS((mechanical + ebike)
+               - LAG(mechanical + ebike) OVER (PARTITION BY station_id ORDER BY last_reported)) AS delta
+    FROM status_snapshots
+)
+SELECT h.code, h.name, SUM(d.delta) AS bikes_moved
+FROM deltas d
+JOIN stations_history h ON h.station_id = d.station_id AND h.is_current = 1
+WHERE d.delta IS NOT NULL
+GROUP BY h.code, h.name
+ORDER BY bikes_moved DESC
+LIMIT 10;</code></pre>
+
+<h2>Les chiffres du 28/11/2026</h2>
+<p>Le rapport de ce jour-là donne l'état du réseau.</p>
+<div class="table">
+<table>
+<tbody>
+<tr><td>Stations</td><td class="n">1 524</td></tr>
+<tr><td>Vélos mécaniques</td><td class="n">11 970</td></tr>
+<tr><td>Vélos électriques</td><td class="n">7 944</td></tr>
+<tr><td>Part d'électriques</td><td class="n">39,9 %</td></tr>
+<tr><td>Bornes libres</td><td class="n">27 991</td></tr>
+<tr><td>Stations vides</td><td class="n">80</td></tr>
+<tr><td>Stations pleines</td><td class="n">44</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dès la première collecte, 10 stations déclaraient plus de vélos et de bornes libres que de places. Le rapport compte 30 cas sur ces 10 stations. Une station en service est aussi restée silencieuse, signalée 3 fois.</p>
+<p>Un test unitaire reprend un cas réel vu dans l'API, une station avec 1 vélo et 28 bornes libres pour 28 places.</p>
+
+<h2>Automatisation</h2>
+<p>Un workflow GitHub Actions tourne tous les jours à 7 h UTC, avec le cron <code>0 7 * * *</code>. Je peux aussi le lancer à la main. Chaque run fait trois collectes à deux minutes d'écart, écrit le rapport dans le résumé du job et garde la base en artefact pendant 7 jours.</p>
+<p>Le dépôt a 10 tests. La CI lance ruff puis pytest à chaque push et à chaque pull request.</p>
+
+<p><a href="../index.html#projets">Tous les projets</a></p>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>Les données viennent de l'open data Vélib' Métropole.</p>
+</div>
+</footer>
+
+</body>
+</html>

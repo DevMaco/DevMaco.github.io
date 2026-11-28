@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retail-etl-pipeline, Jean-Marc Guillaume</title>
+<meta name="description" content="Un pipeline ETL de ventes retail en Python et SQL. Trois formats de caisse, des contrôles qualité, des rejets tracés et un chargement qu'on peut relancer.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="name" href="../index.html">Jean-Marc Guillaume</a>
+<nav><a href="../index.html#projets">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<h1>retail-etl-pipeline</h1>
+<p class="intro">Ce pipeline charge les ventes de dix boutiques dans une base SQL. L'idée vient de mon alternance chez Balibaris. Toutes les données sont fictives, générées par un script du dépôt.</p>
+
+<dl class="facts">
+<dt>Cadre</dt><dd>Projet perso, 2026</dd>
+<dt>Type</dt><dd>Solo</dd>
+<dt>Technos</dt><dd>Python 3.12, SQLite et MySQL 8.4, Docker Compose, pytest, ruff, GitHub Actions</dd>
+<dt>Données</dt><dd>10 boutiques sur 14 jours, 140 fichiers, environ 7 700 lignes dont environ 4 % d'anomalies</dd>
+<dt>Code</dt><dd><a href="https://github.com/DevMaco/retail-etl-pipeline">github.com/DevMaco/retail-etl-pipeline</a></dd>
+</dl>
+
+<div class="schema">
+<svg viewBox="0 0 720 206" role="img" aria-label="Les exports de caisse passent par la détection du format et les contrôles qualité, puis sont chargés en base, avec les rejets tracés et des vues KPI">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs>
+<rect class="bx" x="8" y="10" width="160" height="66" rx="8"/><text class="t" x="22" y="38">Exports CSV</text><text class="s" x="22" y="59">3 formats de caisse</text>
+<rect class="bx me" x="190" y="10" width="160" height="66" rx="8"/><text class="t" x="204" y="38">Détection</text><text class="s" x="204" y="59">du format</text>
+<rect class="bx me" x="372" y="10" width="160" height="66" rx="8"/><text class="t" x="386" y="38">Contrôles</text><text class="s" x="386" y="59">qualité, par ligne</text>
+<rect class="bx me" x="554" y="10" width="160" height="66" rx="8"/><text class="t" x="568" y="38">Chargement</text><text class="s" x="568" y="59">MySQL ou SQLite</text>
+<rect class="bx" x="372" y="130" width="160" height="66" rx="8"/><text class="t" x="386" y="158">Rejets tracés</text><text class="s" x="386" y="179">avec leur règle</text>
+<rect class="bx" x="554" y="130" width="160" height="66" rx="8"/><text class="t" x="568" y="158">Vues KPI</text><text class="s" x="568" y="179">CA, panier, rejets</text>
+<path class="ar" d="M168 43 H186"/>
+<path class="ar" d="M350 43 H368"/>
+<path class="ar" d="M532 43 H550"/>
+<path class="ar" d="M452 76 V126"/>
+<path class="ar" d="M634 76 V126"/>
+<path class="ar" d="M532 163 H550"/>
+</svg>
+</div>
+<p class="muted small">Le trajet d'un fichier de caisse dans le pipeline.</p>
+
+<h2>Ce qui posait problème</h2>
+
+<h3>Trois formats de caisse</h3>
+<p>Les boutiques n'exportent pas toutes le même fichier. Il y a trois formats.</p>
+<ul>
+<li>séparateur <code>;</code>, dates à la française et virgule décimale</li>
+<li>séparateur <code>,</code> et dates ISO</li>
+<li>séparateur <code>|</code>, avec les colonnes dans un autre ordre</li>
+</ul>
+<p>Le pipeline reconnaît le format à l'en-tête du fichier.</p>
+
+<h3>Des lignes fausses</h3>
+<p>Un export peut contenir des lignes fausses. Elles ne doivent pas bloquer le reste du fichier. Chaque ligne passe donc les contrôles un par un, et le premier qui échoue donne le motif du rejet. Une ligne rejetée est gardée avec son fichier, son numéro de ligne, la règle et un détail lisible.</p>
+
+<h3>Les relances</h3>
+<p>Un fichier peut être relancé, par erreur ou après une panne. Les ventes ne doivent pas être comptées deux fois. Chaque vente a pour clé le ticket et le SKU, et le chargement fait un upsert. Le pipeline garde aussi l'empreinte SHA-256 de chaque fichier. Un fichier déjà traité est ignoré, et un fichier modifié à la source est retraité.</p>
+
+<h3>Deux autres choix</h3>
+<ul>
+<li>Chaque fichier est chargé dans sa propre transaction. Un fichier illisible donne le statut <code>partial</code> et n'empêche pas les autres de passer.</li>
+<li>Les montants sont calculés avec le type <code>Decimal</code> de Python, pour éviter les erreurs d'arrondi des flottants.</li>
+</ul>
+
+<h2>Les contrôles</h2>
+<p>Une ligne est rejetée dans ces cas.</p>
+<ul>
+<li>La date est vide, illisible ou postérieure à la date d'exécution.</li>
+<li>La quantité vaut zéro, est négative ou n'est pas un nombre entier.</li>
+<li>Le SKU n'est pas dans le référentiel produits.</li>
+<li>Le prix est illisible, ou en dehors de 30 % à 120 % du prix catalogue.</li>
+<li>La ligne est identique à une ligne déjà lue dans le même export.</li>
+</ul>
+
+<h2>Ce que donne un run</h2>
+<p>Sur les 140 fichiers, 7 413 lignes sont chargées et 292 sont rejetées. Sur ces données, six règles ont trouvé des lignes.</p>
+
+<div class="table">
+<table>
+<thead><tr><th>Règle</th><th class="n">Lignes rejetées</th></tr></thead>
+<tbody>
+<tr><td><code>quantite_nulle</code></td><td class="n">50</td></tr>
+<tr><td><code>sku_inconnu</code></td><td class="n">50</td></tr>
+<tr><td><code>doublon</code></td><td class="n">49</td></tr>
+<tr><td><code>prix_aberrant</code></td><td class="n">49</td></tr>
+<tr><td><code>date_manquante</code></td><td class="n">47</td></tr>
+<tr><td><code>quantite_negative</code></td><td class="n">47</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table">
+<table>
+<thead><tr><th>Boutique</th><th class="n">Chargées</th><th class="n">Rejetées</th><th class="n">Taux de rejet</th></tr></thead>
+<tbody>
+<tr><td>Bordeaux Sainte-Catherine</td><td class="n">398</td><td class="n">20</td><td class="n">4,78 %</td></tr>
+<tr><td>Marseille Prado</td><td class="n">639</td><td class="n">31</td><td class="n">4,63 %</td></tr>
+<tr><td>Nantes Graslin</td><td class="n">594</td><td class="n">28</td><td class="n">4,5 %</td></tr>
+<tr><td>Lyon Presqu'île</td><td class="n">819</td><td class="n">35</td><td class="n">4,1 %</td></tr>
+<tr><td>Strasbourg Kléber</td><td class="n">576</td><td class="n">24</td><td class="n">4,0 %</td></tr>
+<tr><td>Paris Opéra</td><td class="n">1 040</td><td class="n">41</td><td class="n">3,79 %</td></tr>
+<tr><td>Toulouse Capitole</td><td class="n">777</td><td class="n">30</td><td class="n">3,72 %</td></tr>
+<tr><td>Paris Marais</td><td class="n">842</td><td class="n">30</td><td class="n">3,44 %</td></tr>
+<tr><td>Lille Centre</td><td class="n">796</td><td class="n">26</td><td class="n">3,16 %</td></tr>
+<tr><td>Paris Saint-Germain</td><td class="n">932</td><td class="n">27</td><td class="n">2,82 %</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Un extrait des rejets, tel qu'il sort dans le rapport.</p>
+<pre>| Fichier | Ligne | Règle | Détail |
+|---|---|---|---|
+| B01_20260302.csv | 30 | doublon | ligne identique déjà lue dans l'export |
+| B01_20260303.csv | 54 | prix_aberrant | 0.06 € pour un prix catalogue de 59.0 € (x0.00) |
+| B01_20260303.csv | 64 | quantite_nulle | quantité à 0 |
+| B01_20260304.csv | 33 | date_manquante | date de vente vide |
+| B01_20260305.csv | 19 | sku_inconnu | XXX-790 absent du référentiel produits |</pre>
+
+<p>Quand je relance le pipeline, il voit les 140 fichiers et n'en recharge aucun.</p>
+<pre># Rapport du run 20261128T000534997119
+
+Statut : **success** · 0 fichiers chargés sur 140 vus
+· 0 lignes chargées · 0 lignes rejetées</pre>
+
+<p>Les vues SQL donnent aussi les indicateurs. Par exemple, sur les quatorze jours de données, Paris Opéra fait 619 tickets pour 161 617,40 € de chiffre d'affaires, avec un panier moyen de 261,09 €.</p>
+
+<h2>Tests et CI</h2>
+<p>Il y a 19 tests. Ils couvrent les trois formats, chaque règle, un chargement de bout en bout et la relance. Sur GitHub Actions, un premier job lance ruff puis pytest. Un second job lance le pipeline complet deux fois sur un vrai serveur MySQL 8.4 et ajoute le rapport au résumé du job.</p>
+
+<h2>Ce que j'ajouterais</h2>
+<ul>
+<li>une planification, avec une alerte quand le taux de rejet dépasse un seuil</li>
+<li>le chargement des stocks</li>
+<li>un tableau de bord</li>
+</ul>
+
+<p><a href="../index.html#projets">Tous les projets</a></p>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>Les données de ce projet sont fictives. Je ne publie aucune donnée client.</p>
+</div>
+</footer>
+
+</body>
+</html>

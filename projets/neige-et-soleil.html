@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neige &amp; Soleil, Jean-Marc Guillaume</title>
+<meta name="description" content="Neige et Soleil, un projet d'école de l'IRIS. Une plateforme de réservation de logements avec un client web en PHP et un client lourd en Java Swing.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="name" href="../index.html">Jean-Marc Guillaume</a>
+<nav><a href="../index.html#projets">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<h1>Neige &amp; Soleil</h1>
+<p class="intro">Neige &amp; Soleil est une plateforme de réservation de logements à la montagne, entre des clients et des propriétaires. C'est un projet d'école de l'IRIS, du printemps 2025. Elle a deux clients, une application web en PHP et une application de bureau en Java Swing, qui partagent la même base MySQL.</p>
+
+<dl class="facts">
+<dt>Cadre</dt><dd>Projet d'école à l'IRIS, printemps 2025</dd>
+<dt>Type</dt><dd>Projet d'école. Tous les commits du dépôt sont à mon nom.</dd>
+<dt>Ma part</dt><dd>Le client web, le client lourd et la base</dd>
+<dt>Technos</dt><dd>PHP et PDO, Bootstrap 5.3, MySQL. Java Swing et JDBC.</dd>
+<dt>Code</dt><dd><a href="https://github.com/DevMaco/BTS-2025">github.com/DevMaco/BTS-2025</a></dd>
+</dl>
+
+<div class="schema">
+<svg viewBox="0 0 720 366" role="img" aria-label="Le client web en PHP et le client lourd en Java Swing utilisent la même base MySQL neige, avec les tables user, logements et reservations">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs>
+<rect class="bx me" x="10" y="70" width="220" height="96" rx="8"/><text class="t" x="26" y="98">Client web</text><text class="s" x="26" y="120">PHP, modèle MVC</text><text class="s" x="26" y="140">vues Bootstrap 5.3</text>
+<rect class="bx me" x="10" y="210" width="220" height="96" rx="8"/><text class="t" x="26" y="238">Client lourd</text><text class="s" x="26" y="260">Java Swing</text><text class="s" x="26" y="280">Controleur, Modele, Panels</text>
+<path class="ar" d="M230 118 H286"/><text class="m" x="244" y="110">PDO</text>
+<path class="ar" d="M230 258 H286"/><text class="m" x="242" y="250">JDBC</text>
+<rect class="bx db" x="290" y="10" width="420" height="346" rx="8"/><text class="t" x="306" y="36">Base MySQL neige</text>
+<rect class="bx" x="306" y="50" width="388" height="78" rx="6"/><text class="t" x="320" y="76">user</text><text class="m" x="320" y="98">id, nom, email, mot_de_passe</text><text class="m" x="320" y="116">type client ou proprietaire</text>
+<rect class="bx" x="306" y="140" width="388" height="78" rx="6"/><text class="t" x="320" y="166">logements</text><text class="m" x="320" y="188">proprietaire_id vers user</text><text class="m" x="320" y="206">titre, adresse, prix_par_nuit, disponible</text>
+<rect class="bx" x="306" y="230" width="388" height="114" rx="6"/><text class="t" x="320" y="256">reservations</text><text class="m" x="320" y="278">client_id vers user</text><text class="m" x="320" y="296">logement_id vers logements</text><text class="m" x="320" y="314">date_debut, date_fin</text><text class="m" x="320" y="332">statut en_attente, acceptee ou annulee</text>
+</svg>
+</div>
+<p class="muted small">Les deux clients et les trois tables de la base neige.</p>
+
+<h2>Le client web</h2>
+<ul>
+<li>On s'inscrit et on se connecte comme client ou comme propriétaire.</li>
+<li>On cherche un logement par prix maximum, par adresse, par disponibilité ou par mot dans le titre et la description.</li>
+<li>Le propriétaire ajoute, modifie et supprime ses logements, et accepte ou annule les demandes.</li>
+<li>Le client demande une réservation et suit son statut.</li>
+</ul>
+<p>La disponibilité du jour est calculée à partir des réservations en attente ou acceptées.</p>
+
+<figure>
+<a href="../assets/shots/neige-client-home.jpg"><img src="../assets/shots/neige-client-home.jpg" width="1600" height="1218" alt="L'accueil de Neige et Soleil côté client"></a>
+<figcaption>L'accueil côté client.</figcaption>
+</figure>
+
+<div class="grid2">
+<figure>
+<a href="../assets/shots/neige-login.jpg"><img src="../assets/shots/neige-login.jpg" width="1600" height="1000" alt="La page de connexion" loading="lazy"></a>
+<figcaption>La connexion.</figcaption>
+</figure>
+<figure>
+<a href="../assets/shots/neige-client-reservations.jpg"><img src="../assets/shots/neige-client-reservations.jpg" width="1600" height="1142" alt="La liste des réservations d'un client fictif" loading="lazy"></a>
+<figcaption>Les réservations d'un client fictif.</figcaption>
+</figure>
+</div>
+
+<figure>
+<div class="shots">
+<a class="desk" href="../assets/shots/neige-client-logements.jpg"><img src="../assets/shots/neige-client-logements.jpg" width="1600" height="1059" alt="La liste des logements sur ordinateur" loading="lazy"></a>
+<a class="phone" href="../assets/shots/neige-mobile.jpg"><img src="../assets/shots/neige-mobile.jpg" width="780" height="1688" alt="La liste des logements sur téléphone" loading="lazy"></a>
+</div>
+<figcaption>La liste des logements, sur ordinateur et sur téléphone.</figcaption>
+</figure>
+
+<div class="grid2">
+<figure>
+<a href="../assets/shots/neige-proprio-logements.jpg"><img src="../assets/shots/neige-proprio-logements.jpg" width="1600" height="1356" alt="Les logements d'un propriétaire" loading="lazy"></a>
+<figcaption>Un propriétaire voit ses logements.</figcaption>
+</figure>
+<figure>
+<a href="../assets/shots/neige-proprio-reservations.jpg"><img src="../assets/shots/neige-proprio-reservations.jpg" width="1600" height="1142" alt="Les demandes de réservation reçues par un propriétaire" loading="lazy"></a>
+<figcaption>Et les demandes qu'il a reçues.</figcaption>
+</figure>
+</div>
+
+<h2>Le client lourd</h2>
+<p>L'application Java Swing a ses fenêtres de connexion et d'inscription, puis des panneaux pour les logements, l'ajout d'un logement, la réservation, mes réservations et les réservations reçues. Elle passe par JDBC. Je ne l'ai pas relancée pour ce portfolio, donc je n'en montre pas de capture.</p>
+
+<h2>Ce que je changerais</h2>
+<p>Les mots de passe sont stockés et comparés en clair. Aujourd'hui, je les hacherais avec <code>password_hash</code> en PHP et BCrypt côté Java. Je remettrais aussi à jour le script SQL, qui avait pris du retard sur le code.</p>
+
+<h2>À propos des captures</h2>
+<p>Les captures viennent d'une copie locale du projet. Je n'ai rien changé au code de l'école, sauf l'adresse de la base. Le script SQL du dépôt avait du retard sur le code. Il manquait le code postal, le nombre de chambres, le type de logement et les coordonnées du client dans les réservations. J'ai ajouté ces colonnes à la base de démo avec les noms utilisés par le code, et des valeurs inventées.</p>
+
+<p><a href="../index.html#projets">Tous les projets</a></p>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>Les données visibles sur les captures sont fictives.</p>
+</div>
+</footer>
+
+</body>
+</html>

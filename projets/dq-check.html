@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dq-check, Jean-Marc Guillaume</title>
+<meta name="description" content="dq-check, un outil en ligne de commande qui contrôle des fichiers CSV avec des règles TOML et peut bloquer un pipeline.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="name" href="../index.html">Jean-Marc Guillaume</a>
+<nav><a href="../index.html#projets">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<h1>dq-check</h1>
+<p class="intro">dq-check est un petit outil en ligne de commande. Il contrôle des fichiers CSV à partir de règles écrites en TOML et produit un rapport HTML. Son code de sortie peut arrêter un pipeline avant le chargement.</p>
+
+<dl class="facts">
+<dt>Cadre</dt><dd>Projet perso, 2026</dd>
+<dt>Type</dt><dd>Solo</dd>
+<dt>Technos</dt><dd>Python 3.11 à 3.13. Aucune dépendance, seulement la bibliothèque standard.</dd>
+<dt>Tests</dt><dd>15 tests</dd>
+<dt>Code</dt><dd><a href="https://github.com/DevMaco/dq-check">github.com/DevMaco/dq-check</a></dd>
+</dl>
+
+<h2>Les règles</h2>
+<p>Par colonne, on peut demander <code>not_null</code>, <code>unique</code>, <code>type</code> avec int, float, date ou email, <code>min</code>, <code>max</code>, <code>allowed</code>, <code>pattern</code>, <code>max_length</code>, <code>not_future</code> et <code>references</code> vers une colonne d'un autre fichier. Chaque colonne a une sévérité, <code>error</code> par défaut ou <code>warning</code>.</p>
+<p>Par fichier, on peut demander un nombre minimum de lignes avec <code>min_rows</code>, et l'unicité de plusieurs colonnes ensemble avec <code>unique_together</code>.</p>
+
+<h2>Un exemple</h2>
+<p>Un extrait du fichier de règles du dépôt.</p>
+<pre><code>[datasets.clients]
+path = "clients.csv"
+min_rows = 10
+
+[datasets.clients.columns.email]
+type = "email"
+not_null = true
+severity = "warning"          # un email manquant n'empêche pas de facturer
+
+[datasets.commandes]
+path = "commandes.csv"
+delimiter = ";"
+unique_together = [["commande_id", "client_id"]]
+
+[datasets.commandes.columns.client_id]
+not_null = true
+references = "clients.client_id"   # intégrité référentielle entre les deux fichiers
+
+[datasets.commandes.columns.montant]
+not_null = true
+type = "float"
+min = 0
+max = 5000</code></pre>
+
+<p>Ce que donne la commande sur les fichiers d'exemple. J'ai coupé le milieu de la sortie.</p>
+<pre><code>$ dq-check examples/regles.toml --html rapport.html
+[ERR ] commandes.client_id · references  1 en échec (10.0%)
+         ligne 6 : '9999' (absent de clients.client_id)
+[ERR ] commandes.montant · max  1 en échec (10.0%)
+         ligne 7 : '12500,00' (> 5000)
+[WARN] clients.email · type  1 en échec (8.3%)
+         ligne 4 : 'dubois.example.com' (n'est pas de type email)
+...
+22 contrôles · 9 réussis · 11 erreurs · 2 avertissements
+$ echo $?
+1</code></pre>
+
+<figure>
+<a href="../assets/shots/dqcheck-rapport.jpg"><img src="../assets/shots/dqcheck-rapport.jpg" width="1200" height="1150" alt="Le rapport HTML de dq-check sur les fichiers d'exemple" loading="lazy"></a>
+<figcaption>Le rapport HTML sur les mêmes fichiers. 22 contrôles, 11 erreurs et 2 avertissements, chaque échec avec sa ligne.</figcaption>
+</figure>
+
+<h2>Codes de sortie</h2>
+<div class="table">
+<table>
+<thead><tr><th>Code</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Aucune erreur</td></tr>
+<tr><td>1</td><td>Au moins une règle de niveau <code>error</code> échoue</td></tr>
+<tr><td>2</td><td>Configuration invalide ou fichier manquant</td></tr>
+</tbody>
+</table>
+</div>
+<p>Dans un pipeline, le chargement ne part que si les contrôles passent.</p>
+<pre><code>dq-check regles.toml --quiet &amp;&amp; python charger_en_base.py</code></pre>
+<p>Il s'installe avec pip.</p>
+<pre><code>pip install git+https://github.com/DevMaco/dq-check</code></pre>
+
+<h2>Tests et CI</h2>
+<p>Les tests tournent sous Python 3.11, 3.12 et 3.13, après ruff. Un autre job lance l'exemple, qui contient des erreurs exprès, et garde le rapport HTML en artefact.</p>
+
+<p><a href="../index.html#projets">Tous les projets</a></p>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>Les fichiers d'exemple de ce projet sont fictifs.</p>
+</div>
+</footer>
+
+</body>
+</html>
