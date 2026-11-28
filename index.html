@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jean-Marc Guillaume · Data Engineering &amp; développement</title>
+<meta name="description" content="Portfolio de Jean-Marc Guillaume : étudiant en Master Data Engineering (ECE Paris), co-fondateur de FBR Labs, pipelines de données, API et sites livrés en production.">
+<meta property="og:title" content="Jean-Marc Guillaume · Data Engineering & développement">
+<meta property="og:description" content="Pipelines de données, qualité, API et sites en production. IRIS → FBR Labs → ECE Paris.">
+<meta property="og:image" content="assets/shots/heygo-desktop.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2315171c'/><text x='16' y='22' font-family='Georgia' font-size='16' fill='%23f5f3ee' text-anchor='middle'>JM</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top">Jean-Marc Guillaume</a>
+  <a class="l" href="#parcours">Parcours</a>
+  <a class="l" href="#selection">Réalisations</a>
+  <a class="l" href="#contributions">Contributions</a>
+  <a class="l" href="#github">GitHub</a>
+  <a class="l keep" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Data Engineering · Master ECE Paris 2027</div>
+  <h1>Des données propres, des applications qui tournent.</h1>
+  <p class="lead">Étudiant en Master Data Engineering à l'ECE Paris, je viens du développement : BTS SIO SLAM et Bachelor développeur web à l'IRIS, puis des sites et une API livrés en production au sein de FBR Labs, l'agence que j'ai co-fondée. Je cherche une alternance en data engineering en Île-de-France (3 semaines en entreprise, 2 semaines à l'école).</p>
+  <div class="cta">
+    <a class="btn primary" href="#selection">Voir les réalisations</a>
+    <a class="btn" href="https://github.com/DevMaco" rel="noopener">GitHub · DevMaco</a>
+    <a class="btn" href="https://www.linkedin.com/in/jmgpidf" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="facts">
+    <div><b>3</b><span>projets data publics, testés et en CI</span></div>
+    <div><b>2</b><span>sites en ligne présentés (Heygo, Beauty Formation)</span></div>
+    <div><b>~45</b><span>boutiques dans le périmètre de mon alternance retail</span></div>
+    <div><b id="f-repos">18</b><span>dépôts publics sur GitHub</span></div>
+  </div>
+</div></header>
+
+<!-- PARCOURS -->
+<section id="parcours"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Parcours</div><h2>IRIS → FBR Labs → ECE Paris</h2></div>
+    <p>J'ai appris à construire des applications (PHP, Java, JavaScript, SQL), je les ai mises en production pour de vrais clients, puis je me suis spécialisé sur ce qui m'a le plus occupé en entreprise : la circulation et la qualité des données.</p>
+  </div>
+  <div class="timeline" style="grid-template-columns:repeat(3,1fr)">
+    <div class="step"><div class="when">2022 – 2024</div><h3>BTS SIO option SLAM · IRIS Paris</h3><p>Développement d'applications : MVC en PHP, clients lourds Java/JDBC, bases MySQL, modélisation.</p></div>
+    <div class="step"><div class="when">2023 – 2025</div><h3>Solution Numérique Télécom</h3><p>Alternance de technicien informatique et webmaster.</p></div>
+    <div class="step"><div class="when">En parallèle des études</div><h3>FBR Labs · co-fondateur / associé</h3><p>Agence web : sites WordPress et Shopify, référencement, Google Ads, et une API Node.js + un front React pour Heygo.</p></div>
+    <div class="step"><div class="when">2024 – 2025</div><h3>Bachelor développeur web · IRIS Paris</h3><p>Projet Neige &amp; Soleil : client web PHP MVC et client lourd Java Swing sur une même base.</p></div>
+    <div class="step"><div class="when">2025 – 2026</div><h3>Balibaris · alternance</h3><p>Assistant IT données et flux : flux ETL de l'ERP retail (Cegid Retail Y2), contrôle et correction des ventes et des stocks avant reporting, collectes automatisées en Python, SQL et n8n.</p></div>
+    <div class="step now"><div class="when">2025 – 2027</div><h3>Master Data Engineering · ECE Paris</h3><p>Pipelines, qualité des données, modélisation, industrialisation. En recherche d'alternance.</p></div>
+  </div>
+</div></section>
+
+<!-- SELECTED WORK -->
+<section id="selection"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Réalisations sélectionnées</div><h2>Six projets, trois terrains</h2></div>
+    <p>Professionnel (FBR Labs), académique (IRIS) et data engineering. Chaque fiche dit ce que j'ai fait moi-même, avec qui, et ce qui n'est pas de moi.</p>
+  </div>
+  <div class="work">
+    <a class="wk big" href="#heygo">
+      <div class="thumb"><img src="assets/shots/heygo-desktop.jpg" alt="Page d'accueil du site heygo.fr" loading="lazy"></div>
+      <div class="body"><span class="role collab">Pro · collaboratif</span><h3>Heygo</h3><p>Site WordPress, API Express/MySQL et front React d'une plateforme de transport.</p>
+      <div class="meta"><span class="tag">WordPress</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">MySQL</span></div></div></a>
+    <a class="wk big" href="#retail">
+      <div class="thumb code"><span>raw/ 140 fichiers · 3 formats<br>→ 9 règles qualité<br>→ rejets tracés (fichier, ligne, règle)<br>→ upsert MySQL · SHA-256 par fichier<br>→ vues KPI · 19 tests · CI</span></div>
+      <div class="body"><span class="role solo">Data · solo</span><h3>retail-etl-pipeline</h3><p>Pipeline batch multi-boutiques, idempotent, avec rejets tracés et vues KPI.</p>
+      <div class="meta"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div></div></a>
+    <a class="wk" href="#velib">
+      <div class="thumb code"><span>GBFS Vélib' · ~1 500 stations<br>→ réessais 2/4/8 s<br>→ historisation type 2<br>→ anomalies · collect_runs</span></div>
+      <div class="body"><span class="role solo">Data · solo</span><h3>velib-data-collector</h3><p>Collecte incrémentale d'une API open data, planifiée en cron.</p>
+      <div class="meta"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">cron CI</span></div></div></a>
+    <a class="wk" href="#dqcheck">
+      <div class="thumb"><img src="assets/shots/dqcheck-rapport.jpg" alt="Rapport HTML produit par dq-check" loading="lazy"></div>
+      <div class="body"><span class="role solo">Data · solo</span><h3>dq-check</h3><p>CLI de contrôle qualité par règles TOML, rapport HTML, sortie bloquante.</p>
+      <div class="meta"><span class="tag">Python</span><span class="tag">0 dépendance</span></div></div></a>
+    <a class="wk" href="#neige">
+      <div class="thumb"><img src="assets/shots/neige-client-home.jpg" alt="Accueil du client web Neige &amp; Soleil, données fictives" loading="lazy"></div>
+      <div class="body"><span class="role solo">IRIS · dépôt personnel</span><h3>Neige &amp; Soleil</h3><p>Client web PHP MVC et client lourd Java Swing sur une même base MySQL.</p>
+      <div class="meta"><span class="tag">PHP</span><span class="tag">Java Swing</span><span class="tag">MySQL</span></div></div></a>
+    <a class="wk big" href="#beauty" style="grid-column:span 6">
+      <div class="thumb" style="aspect-ratio:32/9"><img src="assets/shots/beauty-desktop.jpg" alt="Page d'accueil du site beautyformation.fr" loading="lazy"></div>
+      <div class="body"><span class="role contrib">Pro · contribution</span><h3>Beauty Formation</h3><p>Référencement naturel et campagnes Google Ads pour un organisme de formation, sur un site WordPress existant.</p>
+      <div class="meta"><span class="tag">SEO</span><span class="tag">Google Ads</span><span class="tag">WordPress</span></div></div></a>
+  </div>
+</div></section>
+
+<!-- ============ HEYGO ============ -->
+<section class="case" id="heygo"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="eyebrow">Réalisation professionnelle · FBR Labs</div>
+      <h2>Heygo</h2>
+      <p class="lead">Plateforme de réservation de transport. Côté FBR Labs, j'ai pris en charge trois briques : le site vitrine WordPress, l'API REST Express/MySQL et le front React qui la consomme. L'application web de l'opérateur n'est pas de moi.</p>
+    </div>
+    <dl class="kv">
+      <dt>Mon rôle</dt><dd>Site WordPress, API Express/MySQL, front React</dd>
+      <dt>Pas de moi</dt><dd>Application web de l'opérateur</dd>
+      <dt>Équipe</dt><dd>Collaboratif : sur le dépôt du front, 6 commits à mon nom, 2 d'un co-équipier (connexion et inscription)</dd>
+      <dt>Stack</dt><dd>WordPress + Elementor · Node.js, Express 4, Sequelize 6, MySQL · React, MUI, react-router</dd>
+      <dt>Liens</dt><dd><a href="https://heygo.fr/" rel="noopener">heygo.fr</a> · <a href="https://github.com/DevMaco/UperMedClean" rel="noopener">front React (GitHub)</a></dd>
+    </dl>
+  </div>
+
+  <div class="stage">
+    <figure style="margin:0"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>heygo.fr</span></div><div class="vp"><img class="zoom" src="assets/shots/heygo-desktop.jpg" alt="heygo.fr sur ordinateur" loading="lazy"></div></div>
+    <figcaption>Site en ligne, capture du 28/11/2026 (1440 px, bandeau cookies masqué).</figcaption></figure>
+    <figure style="margin:0" class="phone"><img class="zoom" src="assets/shots/heygo-mobile.jpg" alt="heygo.fr sur téléphone" loading="lazy"></figure>
+  </div>
+
+  <div class="cols">
+    <div><h4>Problème</h4><ul><li>Prendre des réservations en ligne, aller simple ou aller-retour.</li><li>Gérer plusieurs profils (supervision, chauffeurs, médecins, utilisateurs, réservation sans compte).</li><li>Encaisser en ligne.</li></ul></div>
+    <div><h4>Ce que fait l'API</h4><ul><li>Authentification JWT, mots de passe hachés (bcrypt), 5 rôles.</li><li>Réservation créée « en attente » sans chauffeur ; un aller-retour crée aussi le trajet retour.</li><li>Affectation d'un chauffeur <strong>par l'opérateur, manuellement</strong> : la réservation passe alors à « confirmée ».</li><li>Paiement Stripe (produits, abonnements, paiement en euros), e-mails (nodemailer), dépôt de fichiers (multer).</li></ul></div>
+    <div><h4>Choix techniques</h4><ul><li>Sequelize pour versionner le schéma par migrations.</li><li>Tests d'API avec Jest et supertest.</li><li>Front React + MUI séparé de l'API, branché sur l'URL de production de l'API.</li><li>Site vitrine en WordPress pour que le client édite ses contenus.</li></ul></div>
+  </div>
+
+  <div class="diagram">
+    <h4>Architecture : ce que j'ai construit (en vert)</h4>
+    <svg viewBox="0 0 980 330" role="img" aria-label="Architecture Heygo : site WordPress et front React, API Express sur Render, base MySQL, Stripe, SMTP et fichiers">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs>
+      <rect class="bx me" x="20" y="30" width="200" height="74" rx="10"/><text class="t" x="36" y="60">Site vitrine</text><text class="s" x="36" y="82">heygo.fr · WordPress + Elementor</text>
+      <rect class="bx me" x="20" y="150" width="200" height="74" rx="10"/><text class="t" x="36" y="180">Front React</text><text class="s" x="36" y="202">React · MUI · react-router</text>
+      <rect class="bx ext" x="20" y="250" width="200" height="60" rx="10"/><text class="t" x="36" y="276">App opérateur</text><text class="s" x="36" y="296">hors de mon périmètre</text>
+      <rect class="bx me" x="330" y="120" width="250" height="134" rx="10"/><text class="t" x="348" y="150">API REST</text><text class="s" x="348" y="172">Node.js · Express 4 · hébergée sur Render</text><text class="m" x="348" y="198">JWT · bcrypt · 5 rôles</text><text class="m" x="348" y="218">réservations · bons · dispo</text><text class="m" x="348" y="238">tests Jest + supertest</text>
+      <rect class="bx me" x="700" y="20" width="250" height="70" rx="10"/><text class="t" x="718" y="50">MySQL</text><text class="s" x="718" y="72">Sequelize 6 · migrations</text>
+      <rect class="bx ext" x="700" y="110" width="250" height="58" rx="10"/><text class="t" x="718" y="136">Stripe</text><text class="s" x="718" y="156">produits · abonnements · paiement</text>
+      <rect class="bx ext" x="700" y="186" width="250" height="58" rx="10"/><text class="t" x="718" y="212">SMTP</text><text class="s" x="718" y="232">e-mails via nodemailer</text>
+      <rect class="bx ext" x="700" y="262" width="250" height="58" rx="10"/><text class="t" x="718" y="288">Fichiers</text><text class="s" x="718" y="308">dépôt via multer</text>
+      <path class="ar" d="M220 187 H326"/><text class="m" x="236" y="178">HTTPS /api</text>
+      <path class="ar dash" d="M220 280 C280 280 290 240 326 236"/>
+      <path class="ar" d="M580 160 C640 160 650 55 696 55"/>
+      <path class="ar" d="M580 180 H696 V139"/>
+      <path class="ar" d="M580 210 C640 210 650 215 696 215"/>
+      <path class="ar" d="M580 236 C640 236 650 291 696 291"/>
+      <path class="ar dash" d="M120 104 V146"/><text class="m" x="128" y="130">liens vers l'app</text>
+    </svg>
+  </div>
+
+  <div class="diagram">
+    <h4>Cycle de vie d'une réservation (d'après le code de l'API)</h4>
+    <svg viewBox="0 0 1040 170" role="img" aria-label="Réservation créée en attente, puis confirmée par affectation manuelle d'un chauffeur, ou annulée">
+      <rect class="bx" x="20" y="50" width="220" height="70" rx="10"/><text class="t" x="38" y="80">Nouvelle réservation</text><text class="s" x="38" y="102">aller simple ou aller-retour</text>
+      <rect class="bx me" x="320" y="50" width="200" height="70" rx="10"/><text class="t" x="338" y="80">En attente</text><text class="s" x="338" y="102">aucun chauffeur affecté</text>
+      <rect class="bx me" x="640" y="10" width="200" height="66" rx="10"/><text class="t" x="658" y="40">Confirmée</text><text class="s" x="658" y="60">chauffeur affecté</text>
+      <rect class="bx" x="640" y="96" width="200" height="66" rx="10"/><text class="t" x="658" y="126">Annulée</text>
+      <path class="ar" d="M240 85 H316"/>
+      <path class="ar" d="M520 75 C580 75 590 43 636 43"/><text class="m" x="860" y="38">← affectation manuelle</text><text class="m" x="860" y="56">par l'opérateur</text>
+      <path class="ar" d="M520 98 C580 98 590 129 636 129"/>
+    </svg>
+  </div>
+
+  <div class="note">Le code de l'API n'est pas publié : son dépôt contient de la configuration et des données qui ne doivent pas l'être. Le schéma ci-dessus et le cycle de réservation sont tirés de ce code ; le front React est public.</div>
+</div></section>
+
+<!-- ============ RETAIL ETL ============ -->
+<section class="case" id="retail"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="eyebrow">Data engineering · projet personnel public</div>
+      <h2>retail-etl-pipeline</h2>
+      <p class="lead">Pipeline batch des ventes d'un réseau de boutiques : il lit les exports de caisse dans trois formats, applique neuf contrôles qualité, trace chaque rejet et charge MySQL sans doublon, même si on le relance. Le sujet vient directement de mon alternance retail ; les données sont fictives.</p>
+    </div>
+    <dl class="kv">
+      <dt>Mon rôle</dt><dd>Seul : conception, code, tests, CI</dd>
+      <dt>Stack</dt><dd>Python 3.12 · MySQL 8.4 · Docker Compose · pytest · GitHub Actions</dd>
+      <dt>Données</dt><dd>Fictives et générées : 10 boutiques, 140 fichiers, environ 7 700 lignes, environ 4 % d'anomalies</dd>
+      <dt>Code</dt><dd><a href="https://github.com/DevMaco/retail-etl-pipeline" rel="noopener">github.com/DevMaco/retail-etl-pipeline</a></dd>
+    </dl>
+  </div>
+  <div class="metrics">
+    <div><b>3</b><span>formats de caisse détectés à l'en-tête</span></div>
+    <div><b>9</b><span>règles qualité (dates, quantités, SKU inconnu, prix hors 30–120 %, doublons…)</span></div>
+    <div><b>19</b><span>tests pytest</span></div>
+    <div><b>2×</b><span>le pipeline relancé en CI pour prouver l'idempotence</span></div>
+  </div>
+  <div class="diagram">
+    <h4>Flux</h4>
+    <svg viewBox="0 0 980 210" role="img" aria-label="Fichiers de caisse, détection du format, contrôles qualité, rejets tracés ou chargement idempotent dans MySQL, puis vues KPI">
+      
+      <rect class="bx" x="10" y="60" width="160" height="70" rx="10"/><text class="t" x="26" y="90">Exports de caisse</text><text class="s" x="26" y="112">CSV · 3 formats</text>
+      <rect class="bx me" x="210" y="60" width="160" height="70" rx="10"/><text class="t" x="226" y="90">Détection</text><text class="s" x="226" y="112">format lu à l'en-tête</text>
+      <rect class="bx me" x="410" y="60" width="160" height="70" rx="10"/><text class="t" x="426" y="90">9 contrôles</text><text class="s" x="426" y="112">qualité par ligne</text>
+      <rect class="bx" x="610" y="140" width="170" height="62" rx="10"/><text class="t" x="626" y="166">Rejets tracés</text><text class="s" x="626" y="186">fichier · ligne · règle</text>
+      <rect class="bx me" x="610" y="10" width="170" height="100" rx="10"/><text class="t" x="626" y="38">Chargement MySQL</text><text class="m" x="626" y="60">PK (ticket, sku)</text><text class="m" x="626" y="78">upsert · SHA-256/fichier</text><text class="m" x="626" y="96">1 commit par fichier</text>
+      <rect class="bx" x="820" y="25" width="150" height="70" rx="10"/><text class="t" x="836" y="55">Vues KPI</text><text class="s" x="836" y="77">par boutique</text>
+      <path class="ar" d="M170 95 H206"/><path class="ar" d="M370 95 H406"/>
+      <path class="ar" d="M570 85 C590 85 590 60 606 60"/><path class="ar" d="M570 105 C590 105 590 170 606 170"/><path class="ar" d="M780 60 H816"/>
+    </svg>
+  </div>
+  <div class="cols">
+    <div><h4>Difficulté</h4><ul><li>Trois formats de caisse différents pour les mêmes ventes.</li><li>Un fichier illisible ne doit pas bloquer les autres.</li><li>Une relance ne doit jamais dupliquer de ventes.</li></ul></div>
+    <div><h4>Solution</h4><ul><li>Un lecteur par format, choisi d'après l'en-tête.</li><li>Une transaction par fichier ; statut <code>partial</code> si un fichier est illisible.</li><li>Clé primaire (ticket, sku), upsert, empreinte SHA-256 de chaque fichier déjà traité.</li></ul></div>
+    <div><h4>Résultat (extrait du rapport)</h4><ul><li>Taux de rejet par boutique : Bordeaux 4,78 %, Marseille 4,63 %, Nantes 4,5 %.</li><li>Chaque rejet est retrouvable à la ligne près.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ============ VELIB ============ -->
+<section class="case" id="velib"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="eyebrow">Data engineering · projet personnel public</div>
+      <h2>velib-data-collector</h2>
+      <p class="lead">Collecte incrémentale de l'API open data Vélib' Métropole (format GBFS), lancée en cron par GitHub Actions. Elle historise le référentiel des stations, ne stocke que les états nouveaux et signale les incohérences de la source.</p>
+    </div>
+    <dl class="kv">
+      <dt>Mon rôle</dt><dd>Seul</dd>
+      <dt>Stack</dt><dd>Python 3.12 · SQLite · SQL (fonctions de fenêtrage) · Docker · cron GitHub Actions · licence MIT</dd>
+      <dt>Source</dt><dd>API open data Vélib', données publiques</dd>
+      <dt>Code</dt><dd><a href="https://github.com/DevMaco/velib-data-collector" rel="noopener">github.com/DevMaco/velib-data-collector</a></dd>
+    </dl>
+  </div>
+  <div class="metrics">
+    <div><b>1 524</b><span>stations collectées le 28/11/2026</span></div>
+    <div><b>39,9 %</b><span>de vélos électriques (7 944 sur 19 914)</span></div>
+    <div><b>27 991</b><span>bornettes libres</span></div>
+    <div><b>30</b><span>anomalies « capacité dépassée » sur 10 stations</span></div>
+  </div>
+  <div class="cols">
+    <div><h4>Fiabilité</h4><ul><li>Réessais à 2, 4 puis 8 secondes.</li><li>Validation du schéma avant écriture.</li><li>Une seule transaction par collecte, suivie dans <code>collect_runs</code>.</li></ul></div>
+    <div><h4>Modélisation</h4><ul><li>Référentiel des stations historisé en type 2 (SCD2).</li><li>Clé incrémentale (station_id, last_reported) : rien n'est réécrit.</li></ul></div>
+    <div><h4>Qualité</h4><ul><li>Anomalies relevées : <code>capacite_depassee</code>, <code>station_inconnue</code>, <code>station_silencieuse</code>.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ============ DQ-CHECK ============ -->
+<section class="case" id="dqcheck"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="eyebrow">Data engineering · projet personnel public</div>
+      <h2>dq-check</h2>
+      <p class="lead">Outil en ligne de commande qui contrôle des fichiers CSV selon des règles écrites en TOML et produit un rapport HTML. Son code de sortie peut arrêter un pipeline quand une règle bloquante échoue.</p>
+    </div>
+    <dl class="kv">
+      <dt>Mon rôle</dt><dd>Seul</dd>
+      <dt>Stack</dt><dd>Python 3.11 à 3.13, bibliothèque standard uniquement · packaging · CI multi-versions</dd>
+      <dt>Règles</dt><dd>not_null, type, min/max, unique_together, references (intégrité référentielle), niveaux de gravité</dd>
+      <dt>Code</dt><dd><a href="https://github.com/DevMaco/dq-check" rel="noopener">github.com/DevMaco/dq-check</a></dd>
+    </dl>
+  </div>
+<pre class="code">[[regle]]
+fichier = "commandes"
+colonne = "client_id"
+references = "clients.client_id"   # intégrité référentielle
+gravite = "erreur"                 # erreur = code de sortie non nul</pre>
+  <div class="stage solo">
+    <figure style="margin:0"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>rapport.html</span></div><div class="vp scroll"><img class="zoom" src="assets/shots/dqcheck-rapport.jpg" alt="Rapport dq-check : 22 contrôles, 9 réussis, 11 erreurs, 2 avertissements" loading="lazy"></div></div>
+    <figcaption>Rapport généré sur le jeu d'exemple fictif du dépôt : 22 contrôles, 11 erreurs, 2 avertissements, chaque échec cité avec sa ligne.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ============ NEIGE ============ -->
+<section class="case" id="neige"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="eyebrow">Projet académique · IRIS · 2025</div>
+      <h2>Neige &amp; Soleil</h2>
+      <p class="lead">Réservation de logements en montagne entre clients et propriétaires, livrée sous deux formes qui partagent la même base MySQL : un client web léger en PHP MVC et un client lourd en Java Swing.</p>
+    </div>
+    <dl class="kv">
+      <dt>Mon rôle</dt><dd>Dépôt personnel : tous les commits sont à mon nom (avril à mai 2025)</dd>
+      <dt>Stack</dt><dd>PHP · PDO · Bootstrap 5.3 · Java Swing · JDBC · MySQL</dd>
+      <dt>Volume</dt><dd>~1 900 lignes PHP + Java</dd>
+      <dt>Code</dt><dd><a href="https://github.com/DevMaco/BTS-2025" rel="noopener">github.com/DevMaco/BTS-2025</a></dd>
+    </dl>
+  </div>
+
+  <div class="stage">
+    <figure style="margin:0"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Neige · logements (profil client)</span></div><div class="vp"><img class="zoom" src="assets/shots/neige-client-home.jpg" alt="Liste des logements côté client" loading="lazy"></div></div></figure>
+    <figure style="margin:0" class="phone"><img class="zoom" src="assets/shots/neige-mobile.jpg" alt="Liste des logements sur téléphone" loading="lazy"></figure>
+  </div>
+  <div class="gallery">
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>connexion</span></div><div class="vp"><img class="zoom" src="assets/shots/neige-login.jpg" alt="Connexion" loading="lazy"></div></div><figcaption>Connexion</figcaption></figure>
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>propriétaire · logements</span></div><div class="vp"><img class="zoom" src="assets/shots/neige-proprio-logements.jpg" alt="Gestion des logements par le propriétaire" loading="lazy"></div></div><figcaption>Propriétaire : ajout, modification, suppression de logements</figcaption></figure>
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>propriétaire · demandes</span></div><div class="vp"><img class="zoom" src="assets/shots/neige-proprio-reservations.jpg" alt="Demandes de réservation à accepter ou annuler" loading="lazy"></div></div><figcaption>Propriétaire : accepter ou annuler une demande</figcaption></figure>
+  </div>
+  <div class="note warn"><strong>Démo, données fictives.</strong> Les captures viennent d'une copie locale du projet, sans modification du code de l'école, hormis l'adresse de la base. Le script SQL du dépôt était en retard sur le code (code postal, nombre de chambres, type de logement, coordonnées du client) : j'ai ajouté ces colonnes dans la base de démonstration, avec les noms utilisés par le code, et des valeurs inventées.</div>
+
+  <div class="diagram">
+    <h4>Deux clients, une base</h4>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Client web PHP et client lourd Java Swing connectés à la même base MySQL neige, qui contient les tables user, logements et reservations">
+      
+      <rect class="bx me" x="20" y="30" width="250" height="100" rx="10"/><text class="t" x="38" y="60">Client léger · PHP MVC</text><text class="s" x="38" y="82">vues Bootstrap · contrôleur index.php</text><text class="m" x="38" y="106">modèle PDO, requêtes préparées</text>
+      <rect class="bx me" x="20" y="170" width="250" height="100" rx="10"/><text class="t" x="38" y="200">Client lourd · Java Swing</text><text class="s" x="38" y="222">Controleur · Modele · Panels</text><text class="m" x="38" y="246">JDBC com.mysql.cj</text>
+      <rect class="bx" x="380" y="95" width="130" height="110" rx="10"/><text class="t" x="398" y="135">MySQL</text><text class="m" x="398" y="158">base neige</text>
+      <path class="ar" d="M270 80 C330 80 330 130 376 130"/><path class="ar" d="M270 220 C330 220 330 170 376 170"/>
+      <rect class="bx" x="560" y="20" width="200" height="104" rx="8"/><text class="t" x="574" y="44">user</text><text class="m" x="574" y="66">id · nom · email</text><text class="m" x="574" y="84">mot_de_passe</text><text class="m" x="574" y="102">type client|proprietaire</text>
+      <rect class="bx" x="790" y="20" width="200" height="104" rx="8"/><text class="t" x="804" y="44">logements</text><text class="m" x="804" y="66">proprietaire_id → user</text><text class="m" x="804" y="84">titre · adresse</text><text class="m" x="804" y="102">prix_par_nuit · disponible</text>
+      <rect class="bx" x="660" y="170" width="250" height="118" rx="8"/><text class="t" x="674" y="194">reservations</text><text class="m" x="674" y="216">client_id → user</text><text class="m" x="674" y="234">logement_id → logements</text><text class="m" x="674" y="252">date_debut · date_fin</text><text class="m" x="674" y="270">statut en_attente|acceptee|annulee</text>
+      <path class="ar" d="M510 150 H535 V72 H556"/>
+      <path class="ar" d="M760 72 H786"/><path class="ar dash" d="M640 124 V220 H656"/><path class="ar dash" d="M890 124 V166"/>
+    </svg>
+  </div>
+  <div class="cols">
+    <div><h4>Client web</h4><ul><li>Inscription et connexion, profil client ou propriétaire.</li><li>Recherche par prix maximum, adresse, disponibilité, texte libre.</li><li>Propriétaire : CRUD des logements, traitement des demandes.</li><li>Client : demande de réservation, suivi de ses réservations.</li></ul></div>
+    <div><h4>Client lourd</h4><ul><li>Fenêtres de connexion et d'inscription.</li><li>Panneaux : logements, ajout de logement, réservation, mes réservations, réservations reçues par le propriétaire.</li><li>Pas de capture ici : l'application n'a pas été relancée pour ce portfolio.</li></ul></div>
+    <div><h4>À améliorer (non fait)</h4><ul><li>Les mots de passe sont stockés en clair : il faudrait les hacher (password_hash, BCrypt côté Java).</li><li>Le script SQL du dépôt doit rattraper le schéma utilisé par le code.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ============ BEAUTY ============ -->
+<section class="case" id="beauty"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="eyebrow">Réalisation professionnelle · FBR Labs</div>
+      <h2>Beauty Formation</h2>
+      <p class="lead">Organisme de formation aux métiers de la beauté. Ma mission portait sur l'acquisition : référencement naturel et campagnes Google Ads. Le site lui-même (WordPress, thème Woodmart, WooCommerce) n'est pas une création de ma part.</p>
+    </div>
+    <dl class="kv">
+      <dt>Mon rôle</dt><dd>SEO et Google Ads</dd>
+      <dt>Pas de moi</dt><dd>Conception et thème du site</dd>
+      <dt>Environnement</dt><dd>WordPress · WPBakery · Slider Revolution · WooCommerce</dd>
+      <dt>Lien</dt><dd><a href="https://www.beautyformation.fr/" rel="noopener">beautyformation.fr</a></dd>
+    </dl>
+  </div>
+  <div class="stage">
+    <figure style="margin:0"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>beautyformation.fr</span></div><div class="vp"><img class="zoom" src="assets/shots/beauty-desktop.jpg" alt="beautyformation.fr sur ordinateur" loading="lazy"></div></div>
+    <figcaption>Site en ligne, capture du 28/11/2026. Montré pour le contexte de la mission, pas comme une création.</figcaption></figure>
+    <figure style="margin:0" class="phone"><img class="zoom" src="assets/shots/beauty-mobile.jpg" alt="beautyformation.fr sur téléphone" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<!-- ============ CONTRIBUTIONS ============ -->
+<section id="contributions"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Qui a fait quoi</div><h2>Tableau des contributions</h2></div>
+    <p><span class="role solo">Solo</span> réalisé seul · <span class="role collab">Collaboratif</span> réalisé en équipe, ma part est précisée · <span class="role contrib">Contribution</span> intervention sur un projet existant.</p>
+  </div>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Projet</th><th>Cadre</th><th>Type</th><th>Ma part</th><th>Pas de moi</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#heygo">Heygo</a></td><td>FBR Labs</td><td><span class="role collab">Collaboratif</span></td><td>Site WordPress, API Express/MySQL, front React</td><td>Application web de l'opérateur ; 2 commits du front (connexion, inscription)</td></tr>
+      <tr><td><a href="#beauty">Beauty Formation</a></td><td>FBR Labs</td><td><span class="role contrib">Contribution</span></td><td>SEO, Google Ads</td><td>Création et thème du site</td></tr>
+      <tr><td>SN Telecom</td><td>FBR Labs</td><td><span class="role collab">Agence</span></td><td>Site WordPress</td><td>—</td></tr>
+      <tr><td>Fringale</td><td>FBR Labs</td><td><span class="role collab">Agence</span></td><td>Boutique Shopify</td><td>—</td></tr>
+      <tr><td><a href="#neige">Neige &amp; Soleil</a></td><td>IRIS, 2025</td><td><span class="role solo">Dépôt personnel</span></td><td>Client web PHP, client lourd Java, base</td><td>—</td></tr>
+      <tr><td><a href="#retail">retail-etl-pipeline</a></td><td>Personnel</td><td><span class="role solo">Solo</span></td><td>Tout</td><td>—</td></tr>
+      <tr><td><a href="#velib">velib-data-collector</a></td><td>Personnel</td><td><span class="role solo">Solo</span></td><td>Tout</td><td>Données : API open data Vélib'</td></tr>
+      <tr><td><a href="#dqcheck">dq-check</a></td><td>Personnel</td><td><span class="role solo">Solo</span></td><td>Tout</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:14px">Projets de l'agence non listés ici : je n'y ai pas travaillé.</p>
+</div></section>
+
+<!-- ============ AUTRES ============ -->
+<section id="autres"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Autres projets</div><h2>En bref</h2></div>
+    <p>Projets dont les sources ou les visuels ne sont pas publiables. Je les présente sans capture et sans détail inventé ; j'en parle volontiers en entretien.</p>
+  </div>
+  <div class="minis">
+    <div class="mini"><span class="role collab">Pro · FBR Labs</span><h3>SN Telecom</h3><p>Site WordPress de Solution Numérique Télécom.</p><div class="meta"><span class="tag">WordPress</span></div></div>
+    <div class="mini"><span class="role collab">Pro · FBR Labs</span><h3>Fringale</h3><p>Boutique en ligne sous Shopify.</p><div class="meta"><span class="tag">Shopify</span></div></div>
+    <div class="mini"><span class="role contrib">IRIS</span><h3>HeygoMed</h3><p>Projet académique de transport médical, distinct de la réalisation Heygo. Les données médicales ne sont jamais montrées.</p><div class="meta"><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">sources privées</span></div></div>
+    <div class="mini"><span class="role contrib">IRIS</span><h3>Bellatrix</h3><p>Application mobile Android.</p><div class="meta"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">sources privées</span></div></div>
+    <div class="mini"><span class="role solo">Data / IA</span><h3>TMDB</h3><p>Projet data à partir des données de films TMDB.</p><div class="meta"><span class="tag">sources privées</span></div></div>
+    <div class="mini"><span class="role solo">Data / IA</span><h3>Heart Disease</h3><p>Apprentissage automatique sur un jeu de données de maladies cardiaques.</p><div class="meta"><span class="tag">Machine learning</span><span class="tag">sources privées</span></div></div>
+    <div class="mini"><span class="role solo">Data</span><h3>Pipeline .err</h3><p>Traitement de fichiers d'erreurs (.err).</p><div class="meta"><span class="tag">sources privées</span></div></div>
+    <div class="mini"><span class="role solo">Automatisation</span><h3>n8n et Make</h3><p>Scénarios d'automatisation, dont des collectes de données en alternance.</p><div class="meta"><span class="tag">n8n</span><span class="tag">Make</span></div></div>
+    <div class="mini"><span class="role solo">Personnel</span><h3>AgentOS · Pilote Revente</h3><p>Outils personnels : une application de bureau pour piloter des agents IA, un outil de suivi d'achat-revente.</p><div class="meta"><span class="tag">sources privées</span></div></div>
+  </div>
+</div></section>
+
+<!-- ============ GITHUB ============ -->
+<section id="github"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">GitHub</div><h2>Ce qui est public</h2></div>
+    <p id="gh-bio">Data Engineering · Master ECE Paris (2027) · Python, SQL, ETL, qualité des données · en recherche d'alternance</p>
+  </div>
+  <div class="gh-top">
+    <div class="stat"><b id="gh-repos">18</b><span>dépôts publics</span></div>
+    <div class="stat"><b id="gh-since">2022</b><span>sur GitHub depuis</span></div>
+    <div class="stat"><b id="gh-langs">—</b><span>langages</span></div>
+    <a class="btn" href="https://github.com/DevMaco" rel="noopener">Profil complet</a>
+  </div>
+  <div id="gh-groups"></div>
+  <p class="small muted" id="gh-src" style="margin-top:18px">Données de l'API GitHub publique.</p>
+
+  <div class="skills" style="margin-top:56px">
+    <div><h4>Données</h4><p>Pipelines ETL / ELT · qualité des données · détection d'anomalies · modélisation relationnelle · collecte par API · batch · KPI et reporting</p></div>
+    <div><h4>Langages et bases</h4><p>Python · SQL · PL/SQL · MySQL · MongoDB · Java · JavaScript · PHP</p></div>
+    <div><h4>Outils</h4><p>Docker · Git · GitHub Actions · Linux · n8n · Excel · Cegid Retail Y2 · WordPress · Shopify</p></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="eyebrow">Contact</div>
+  <h2>Une alternance en data engineering ?</h2>
+  <p class="muted" style="max-width:60ch">Île-de-France, rythme 3 semaines en entreprise et 2 semaines à l'école.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://www.linkedin.com/in/jmgpidf" rel="noopener">Me contacter sur LinkedIn</a>
+    <a class="btn" href="https://github.com/DevMaco" rel="noopener">GitHub</a>
+  </div>
+  <p class="fine">Captures : sites en ligne (heygo.fr, beautyformation.fr) photographiés le 28/11/2026 ; applications académiques lancées en local avec des données fictives. Aucun identifiant, mot de passe, donnée client ou donnée médicale n'est publié. Les noms, e-mails et adresses visibles dans les démos sont inventés.</p>
+</div></footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
